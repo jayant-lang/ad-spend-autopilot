@@ -92,19 +92,43 @@ async def global_exception_handler(request: Request, exc: Exception):
     )
 
 
+import os
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse, JSONResponse
+
 # Routers
 app.include_router(api_v1_router)
 
 
-@app.get("/")
-async def root():
-    return {
-        "name": "Ad Spend Autopilot",
-        "tagline": "AI-Powered Autonomous Performance Marketing Operations Platform",
-        "engine": "RocketRide Orchestration Core",
-        "version": "1.0.0",
-        "execution_mode": settings.AD_EXECUTION_MODE,
-        "docs": "/docs",
-        "api_v1": "/api/v1",
-        "buildathon": "RocketRide Buildathon",
-    }
+# Static Frontend SPA Serving (when dist bundle exists)
+frontend_dist = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "frontend", "dist"))
+assets_dir = os.path.join(frontend_dist, "assets")
+
+if os.path.exists(frontend_dist) and os.path.exists(assets_dir):
+    app.mount("/assets", StaticFiles(directory=assets_dir), name="assets")
+
+    @app.get("/")
+    async def serve_index():
+        return FileResponse(os.path.join(frontend_dist, "index.html"))
+
+    @app.get("/{full_path:path}")
+    async def serve_spa(full_path: str):
+        if full_path.startswith("api") or full_path.startswith("docs") or full_path.startswith("openapi.json"):
+            return JSONResponse(status_code=404, content={"detail": "Not found"})
+        file_path = os.path.join(frontend_dist, full_path)
+        if os.path.isfile(file_path):
+            return FileResponse(file_path)
+        return FileResponse(os.path.join(frontend_dist, "index.html"))
+else:
+    @app.get("/")
+    async def root():
+        return {
+            "name": "Ad Spend Autopilot",
+            "tagline": "AI-Powered Autonomous Performance Marketing Operations Platform",
+            "engine": "RocketRide Orchestration Core",
+            "version": "1.0.0",
+            "execution_mode": settings.AD_EXECUTION_MODE,
+            "docs": "/docs",
+            "api_v1": "/api/v1",
+            "buildathon": "RocketRide Buildathon",
+        }
