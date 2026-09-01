@@ -1,0 +1,55 @@
+{
+	"components": [
+		{
+			"id": "webhook_1",
+			"provider": "webhook",
+			"config": {
+				"hideForm": true,
+				"mode": "Source",
+				"parameters": {},
+				"type": "webhook"
+			},
+			"ui": {
+				"position": { "x": 20, "y": 200 },
+				"measured": { "width": 150, "height": 66 },
+				"nodeType": "default",
+				"formDataValid": true
+			}
+		},
+		{
+			"id": "parse_1",
+			"provider": "parse",
+			"config": {
+				"parameters": {}
+			},
+			"input": [
+				{ "lane": "tags", "from": "webhook_1" }
+			],
+			"ui": {
+				"position": { "x": 240, "y": 200 },
+				"measured": { "width": 150, "height": 66 },
+				"nodeType": "default",
+				"formDataValid": true
+			}
+		},
+		{
+			"id": "response_text_1",
+			"provider": "response_text",
+			"config": {
+				"laneName": "text"
+			},
+			"input": [
+				{ "lane": "text", "from": "parse_1" }
+			],
+			"ui": {
+				"position": { "x": 460, "y": 200 },
+				"measured": { "width": 150, "height": 66 },
+				"nodeType": "default",
+				"formDataValid": true
+			}
+		}
+	],
+	"project_id": "a1b2c3d4-e5f6-4a1b-8c2d-3e4f5a6b7c86",
+	"viewport": { "x": 0, "y": 0, "zoom": 1 },
+	"version": 1
+}
