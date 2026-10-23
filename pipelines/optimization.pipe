@@ -1,99 +1,132 @@
 {
-	"components": [
-		{
-			"id": "chat_1",
-			"provider": "chat",
-			"config": {
-				"hideForm": true,
-				"mode": "Source",
-				"parameters": {},
-				"type": "chat"
-			},
-			"ui": {
-				"position": { "x": 20, "y": 200 },
-				"measured": { "width": 150, "height": 66 },
-				"nodeType": "default",
-				"formDataValid": true
-			}
-		},
-		{
-			"id": "agent_rocketride_1",
-			"provider": "agent_rocketride",
-			"config": {
-				"instructions": [
-					"You are the Budget Optimizer Agent in Ad Spend Autopilot.",
-					"Calculate proposed budget changes for ad campaigns based on target ROAS, CPA limits, and pacing.",
-					"Enforce risk boundaries (LOW, MEDIUM, HIGH).",
-					"Mark recommendations requiring human approval when changes exceed safety thresholds."
-				],
-				"max_waves": 8,
-				"parameters": {}
-			},
-			"input": [
-				{ "lane": "questions", "from": "chat_1" }
-			],
-			"ui": {
-				"position": { "x": 280, "y": 200 },
-				"measured": { "width": 150, "height": 86 },
-				"nodeType": "default",
-				"formDataValid": true
-			}
-		},
-		{
-			"id": "llm_ollama_1",
-			"provider": "llm_ollama",
-			"config": {
-				"profile": "llama3.2",
-				"llama3.2": {
-					"host": "${ROCKETRIDE_OLLAMA_HOST}",
-					"model": "${ROCKETRIDE_OLLAMA_MODEL}"
-				},
-				"parameters": {}
-			},
-			"control": [
-				{ "classType": "llm", "from": "agent_rocketride_1" }
-			],
-			"ui": {
-				"position": { "x": 210, "y": 360 },
-				"measured": { "width": 150, "height": 66 },
-				"nodeType": "default",
-				"formDataValid": true
-			}
-		},
-		{
-			"id": "memory_internal_1",
-			"provider": "memory_internal",
-			"config": {
-				"type": "memory_internal"
-			},
-			"control": [
-				{ "classType": "memory", "from": "agent_rocketride_1" }
-			],
-			"ui": {
-				"position": { "x": 380, "y": 360 },
-				"measured": { "width": 150, "height": 66 },
-				"nodeType": "default",
-				"formDataValid": true
-			}
-		},
-		{
-			"id": "response_answers_1",
-			"provider": "response_answers",
-			"config": {
-				"laneName": "answers"
-			},
-			"input": [
-				{ "lane": "answers", "from": "agent_rocketride_1" }
-			],
-			"ui": {
-				"position": { "x": 540, "y": 200 },
-				"measured": { "width": 150, "height": 66 },
-				"nodeType": "default",
-				"formDataValid": true
-			}
-		}
-	],
-	"project_id": "a1b2c3d4-e5f6-4a1b-8c2d-3e4f5a6b7c83",
-	"viewport": { "x": 0, "y": 0, "zoom": 1 },
-	"version": 1
+  "components": [
+    {
+      "id": "chat_1",
+      "provider": "chat",
+      "name": "Chat",
+      "config": {
+        "hideForm": true,
+        "mode": "Source",
+        "parameters": {},
+        "type": "chat"
+      },
+      "ui": {
+        "position": {
+          "x": 20,
+          "y": 200
+        },
+        "nodeType": "default",
+        "formDataValid": true
+      }
+    },
+    {
+      "id": "agent_rocketride_1",
+      "provider": "agent_rocketride",
+      "name": "RocketRide Wave",
+      "config": {
+        "instructions": [
+          "You are the Budget Optimizer Agent in Ad Spend Autopilot.",
+          "Calculate proposed budget changes for ad campaigns based on target ROAS, CPA limits, and pacing.",
+          "Enforce risk boundaries (LOW, MEDIUM, HIGH).",
+          "Mark recommendations requiring human approval when changes exceed safety thresholds."
+        ],
+        "max_waves": 8,
+        "parameters": {}
+      },
+      "ui": {
+        "position": {
+          "x": 280,
+          "y": 200
+        },
+        "nodeType": "default",
+        "formDataValid": true
+      },
+      "input": [
+        {
+          "lane": "questions",
+          "from": "chat_1"
+        }
+      ]
+    },
+    {
+      "id": "llm_ollama_1",
+      "provider": "llm_ollama",
+      "name": "Ollama",
+      "config": {
+        "profile": "llama3.2",
+        "llama3.2": {
+          "host": "${ROCKETRIDE_OLLAMA_HOST}",
+          "model": "${ROCKETRIDE_OLLAMA_MODEL}"
+        },
+        "parameters": {}
+      },
+      "ui": {
+        "position": {
+          "x": 160,
+          "y": 360
+        },
+        "nodeType": "default",
+        "formDataValid": false
+      },
+      "control": [
+        {
+          "classType": "llm",
+          "from": "agent_rocketride_1"
+        }
+      ]
+    },
+    {
+      "id": "memory_internal_1",
+      "provider": "memory_internal",
+      "name": "Memory (Internal)",
+      "config": {
+        "type": "memory_internal"
+      },
+      "ui": {
+        "position": {
+          "x": 410,
+          "y": 390
+        },
+        "nodeType": "default",
+        "formDataValid": true
+      },
+      "control": [
+        {
+          "classType": "memory",
+          "from": "agent_rocketride_1"
+        }
+      ]
+    },
+    {
+      "id": "response_answers_1",
+      "provider": "response_answers",
+      "name": "Return Answers",
+      "config": {
+        "laneName": "answers"
+      },
+      "ui": {
+        "position": {
+          "x": 540,
+          "y": 200
+        },
+        "nodeType": "default",
+        "formDataValid": true
+      },
+      "input": [
+        {
+          "lane": "answers",
+          "from": "agent_rocketride_1"
+        }
+      ]
+    }
+  ],
+  "project_id": "a1b2c3d4-e5f6-4a1b-8c2d-3e4f5a6b7c83",
+  "version": 1,
+  "isLocked": false,
+  "snapToGrid": true,
+  "snapGridSize": [
+    10,
+    10
+  ],
+  "docRevision": 2
 }
